@@ -59,7 +59,7 @@ for j = 1:size(theta,1)
             mustar = calcSutherlands(tstar);
             rstar = a.p/R/tstar;
             rex_star = rstar*a.ue*distance(j)/mustar;
-            ch = .332./sqrt(rex_star).*PR^(-2/3);
+            ch = .332./sqrt(rex_star).*PR^(-2/3)*sqrt(3); %multiplied by sqrt3 for cone
             haw = recovery*.5*a.ue^2+1004*a.T;
             q(j) = ch*rstar*a.ue*(haw-cp_air*twall);
         end
