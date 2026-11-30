@@ -8,14 +8,14 @@ function vehicleProperties = half_cone_properties()
     vehicleProperties = struct();
 
     %aero coefficient csv files
-    vehicleProperties.CL_vec_file = "csv_files/Half_Cone_blended_CL.csv";
-    vehicleProperties.CD_vec_file = "csv_files/Half_Cone_blended_CD.csv";
+    vehicleProperties.CL_vec_file = "csv_files/Half_Cone_CFD_CL.csv";
+    vehicleProperties.CD_vec_file = "csv_files/Half_Cone_CFD_CD.csv";
     
     %trajectory save file
     vehicleProperties.Trajectory_Save_File = "Half_Cone_Trajectory.csv";
     
     %dimensions
-    vehicleProperties.Sref = .52; %m^2
+    vehicleProperties.Sref = 0.02493975; %.52; %m^2 %.52 for blended solver, 0.02493975 for CFD
     vehicleProperties.length = 1.919; %m
     vehicleProperties.height = .189; %m, height is from center of vehicle to top point (radius for perfectly circular cross section)
     vehicleProperties.A = 1.252; %m^2, total surface area
@@ -38,14 +38,14 @@ function vehicleProperties = half_cone_properties()
     vehicleProperties.insulation_thickness = .01; %m
 
     %trajectory properties
-    vehicleProperties.alpha_climb = deg2rad(3);
+    vehicleProperties.alpha_climb = deg2rad(2.5);
     vehicleProperties.dt = .1; %sec
     vehicleProperties.launch_angle = deg2rad(50);
     vehicleProperties.alpha_glide = deg2rad(20);
-    vehicleProperties.alpha_dive = deg2rad(-3);
-    vehicleProperties.alpha_level = deg2rad(-13.6);
+    vehicleProperties.alpha_dive = deg2rad(-1);
+    vehicleProperties.alpha_level = deg2rad(-16);
     vehicleProperties.dive_speed = 1450;
-    vehicleProperties.level_height = 15000;
+    vehicleProperties.level_height = 12500;
 
     %nose properties
     vehicleProperties.R_nose = .01; %m

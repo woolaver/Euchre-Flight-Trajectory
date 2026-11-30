@@ -25,8 +25,11 @@ Blend_Sharp_CD = readmatrix("csv_files\Blend_Sharp_blended_CD.csv");
 Blend_Flat_CL = readmatrix("csv_files\Blend_Flat_blended_CL.csv");
 Blend_Flat_CD = readmatrix("csv_files\Blend_Flat_blended_CD.csv");
 
-Half_Cone_CL = readmatrix("csv_files\Half_Cone_blended_CL.csv");
-Half_Cone_CD = readmatrix("csv_files\Half_Cone_blended_CD.csv");
+Half_Cone_CL = readmatrix("csv_files\Half_Cone_CFD_CL.csv");
+Half_Cone_CD = readmatrix("csv_files\Half_Cone_CFD_CD.csv");
+
+Half_Cone_blend_CL = readmatrix("csv_files\Half_Cone_blended_CL.csv");
+Half_Cone_blend_CD = readmatrix("csv_files\Half_Cone_blended_CD.csv");
 
 %plot drag polar at Mach 5 for each
 figure()
@@ -34,8 +37,9 @@ hold on
 plot(Blend_Round_CD(100, :), Blend_Round_CL(100, :), 'LineWidth', 1)
 plot(Blend_Sharp_CD(100, :), Blend_Sharp_CL(100, :), 'LineWidth', 1)
 plot(Blend_Flat_CD(100, :), Blend_Flat_CL(100, :), 'LineWidth', 1)
-plot(Half_Cone_CD(100, :), Half_Cone_CL(100, :), 'LineWidth', 1)
-legend('Blend Round', 'Blend Sharp', 'Blend Flat', 'Half Cone')
+plot(Half_Cone_blend_CD(100, :), Half_Cone_blend_CL(100, :), 'LineWidth', 1)
+plot(Half_Cone_CD(4, :), Half_Cone_CL(4, :), 'LineWidth', 1)
+legend('Blend Round', 'Blend Sharp', 'Blend Flat', 'Half Cone Blend', 'Half Cone CFD')
 title('Drag Polar at Mach 5')
 xlabel('CD')
 ylabel('CL')
@@ -50,6 +54,7 @@ Bunny_Bomb_L_D = Bunny_Bomb_CL./Bunny_Bomb_CD;
 Blend_Round_L_D = Blend_Round_CL./Blend_Round_CD;
 Blend_Sharp_L_D = Blend_Sharp_CL ./ Blend_Sharp_CD;
 Blend_Flat_L_D = Blend_Flat_CL ./ Blend_Flat_CD;
+Half_Cone_blend_L_D = Half_Cone_blend_CL ./ Half_Cone_blend_CD;
 Half_Cone_L_D = Half_Cone_CL ./ Half_Cone_CD;
 %{
 figure()
@@ -122,8 +127,9 @@ hold on
 plot(linspace(-30, 30, 200), Blend_Round_CD(100,:), 'LineWidth', 1)
 plot(linspace(-30, 30, 200), Blend_Sharp_CD(100,:), 'LineWidth', 1)
 plot(linspace(-30, 30, 200), Blend_Flat_CD(100,:), 'LineWidth', 1)
-plot(linspace(-30, 30, 200), Half_Cone_CD(100, :), 'LineWidth', 1)
-legend('Blend Round', 'Blend Sharp', 'Blend Flat', 'Half Cone')
+plot(linspace(-30, 30, 200), Half_Cone_blend_CD(100,:), 'LineWidth', 1)
+plot(linspace(-20, 20, 17), Half_Cone_CD(4, :), 'LineWidth', 1)
+legend('Blend Round', 'Blend Sharp', 'Blend Flat', 'Half Cone Blend', 'Half Cone CFD')
 title('C_D vs. Angle of Attack at Mach 5')
 xlabel('Alpha (deg)')
 ylabel('C_D')
@@ -135,8 +141,9 @@ hold on
 plot(linspace(-30, 30, 200), Blend_Round_CL(100,:), 'LineWidth', 1)
 plot(linspace(-30, 30, 200), Blend_Sharp_CL(100,:), 'LineWidth', 1)
 plot(linspace(-30, 30, 200), Blend_Flat_CL(100,:), 'LineWidth', 1)
-plot(linspace(-30, 30, 200), Half_Cone_CL(100, :), 'LineWidth', 1)
-legend('Blend Round', 'Blend Sharp', 'Blend Flat', 'Half Cone')
+plot(linspace(-30, 30, 200), Half_Cone_blend_CL(100,:), 'LineWidth', 1)
+plot(linspace(-20, 20, 17), Half_Cone_CL(4, :), 'LineWidth', 1)
+legend('Blend Round', 'Blend Sharp', 'Blend Flat', 'Half Cone Blend', 'Half Cone CFD')
 title('C_L vs. Angle of Attack at Mach 5')
 xlabel('Alpha (deg)')
 ylabel('C_L')
@@ -148,8 +155,9 @@ hold on
 plot(linspace(-30, 30, 200), Blend_Round_L_D(100,:), 'LineWidth', 1)
 plot(linspace(-30, 30, 200), Blend_Sharp_L_D(100,:), 'LineWidth', 1)
 plot(linspace(-30, 30, 200), Blend_Flat_L_D(100,:), 'LineWidth', 1)
-plot(linspace(-30, 30, 200), Half_Cone_L_D(100,:), 'LineWidth', 1)
-legend('Blend Round', 'Blend Sharp', 'Blend Flat', 'Half Cone')
+plot(linspace(-30, 30, 200), Half_Cone_blend_L_D(100,:), 'LineWidth', 1)
+plot(linspace(-20, 20, 17), Half_Cone_L_D(4,:), 'LineWidth', 1)
+legend('Blend Round', 'Blend Sharp', 'Blend Flat', 'Half Cone Blend', 'Half Cone CFD')
 title('L/D vs. Angle of Attack at Mach 5')
 xlabel('Alpha (deg)')
 ylabel('L/D')

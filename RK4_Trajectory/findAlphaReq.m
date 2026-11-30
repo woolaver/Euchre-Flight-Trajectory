@@ -23,8 +23,8 @@ function [Lift, Drag, alpha_req, alpha_fin] = findAlphaReq(vehicleProperties, L_
     CL_vec = readmatrix(vehicleProperties.CL_vec_file);
     CD_vec = readmatrix(vehicleProperties.CD_vec_file);
 
-    Mach_vec = linspace(1.5, 9, 200); 
-    alpha_vec = deg2rad(linspace(-30, 30, 200));
+    Mach_vec = linspace(2, 8, 7); 
+    alpha_vec = deg2rad(linspace(-20, 20, 17));
 
     Mach_row = find(Mach_vec >= Mach, 1, "first");
 

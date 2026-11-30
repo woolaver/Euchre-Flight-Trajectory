@@ -61,8 +61,8 @@ function [t, state, usefulData] = RK4_3DoF(state0, vehicleProperties, tempOffset
 
     %alpha_vec and Mach_vec must be the same size and steps used to
     %create CL_vec_file and CD_vec_file for interpolation to work
-    alpha_vec = deg2rad(linspace(-30, 30, 200));
-    Mach_vec = linspace(1.5, 9, 200); 
+    alpha_vec = deg2rad(linspace(-20, 20, 17));
+    Mach_vec = linspace(2, 8, 7); 
     
     while(climb_end == 0)
 
@@ -100,8 +100,8 @@ function [t, state, usefulData] = RK4_3DoF(state0, vehicleProperties, tempOffset
             break;
         end
 
-        D = D + Fx;
-        L = L + Fy;
+        %D = D + Fx; %Friction drag ignored because CFD handles it
+        %L = L + Fy; %Friction drag ignored because CFD handles it
 
         [trimDrag, trimLift, alpha_fin] = calcTrimDrag(vehicleProperties, alpha, L, D, state(3, i), Mach);
 
@@ -238,8 +238,8 @@ function [t, state, usefulData] = RK4_3DoF(state0, vehicleProperties, tempOffset
         Q_conv_nose_rate = fayRiddellMethod(vehicleProperties, Mach, state(3, i), T_nose);
         %Q_conv_nose_rate = cone_heating(vehicleProperties.nose_STL, alpha, state(3, i), Mach, T_nose, vehicleProperties);
 
-        D = D + Fx;
-        L = L + Fy;
+        %D = D + Fx; %Friction drag ignored because CFD handles it
+        %L = L + Fy; %Friction drag ignored because CFD handles it
 
         [Tw, T_int, T_nose] = updateTemperatures(vehicleProperties, state(3, i), Tw, T_int, T_nose, Q_conv_rate, Q_conv_nose_rate);
 
