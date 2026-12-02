@@ -55,7 +55,7 @@ function [t, state, usefulData] = RK4_3DoF(state0, vehicleProperties, tempOffset
     length = vehicleProperties.length;
     height = vehicleProperties.height;
     
-    usefulData(:, 1) = [0; 0; CL; CD; rho; Mach; Tw; T_int; T_nose];
+    usefulData(:, 1) = [0; 0; CL; CD; rho; Mach; Tw; T_int; T_nose; 0];
 
     i = 1;
 
@@ -94,6 +94,8 @@ function [t, state, usefulData] = RK4_3DoF(state0, vehicleProperties, tempOffset
         [Fx, Fy, Q_conv_rate] = refTempMethod(length, height, state(3, i), Mach, alpha, Tw);
         %Q_conv_nose_rate = cone_heating(vehicleProperties.nose_STL, alpha, state(3, i), Mach, T_nose, vehicleProperties);
         Q_conv_nose_rate = fayRiddellMethod(vehicleProperties, Mach, state(3, i), T_nose);
+
+        Q_aero_heating = Q_conv_rate + Q_conv_nose_rate;
 
         if(isnan(Fx) || isnan(Fy) || isnan(Q_conv_rate))
             disp("Reference Temperature Method Failed")
@@ -142,7 +144,7 @@ function [t, state, usefulData] = RK4_3DoF(state0, vehicleProperties, tempOffset
             break;
         end
 
-        usefulData(:, i+1) = [alpha, alpha_fin, CL, CD, rho, Mach, Tw, T_int, T_nose];
+        usefulData(:, i+1) = [alpha, alpha_fin, CL, CD, rho, Mach, Tw, T_int, T_nose, Q_aero_heating];
 
         t(i+1) = t(i)+dt;
 
@@ -237,6 +239,8 @@ function [t, state, usefulData] = RK4_3DoF(state0, vehicleProperties, tempOffset
         [Fx, Fy, Q_conv_rate] = refTempMethod(length, height, state(3, i), Mach, alpha, Tw);
         Q_conv_nose_rate = fayRiddellMethod(vehicleProperties, Mach, state(3, i), T_nose);
         %Q_conv_nose_rate = cone_heating(vehicleProperties.nose_STL, alpha, state(3, i), Mach, T_nose, vehicleProperties);
+        
+        Q_aero_heating = Q_conv_rate + Q_conv_nose_rate;
 
         %D = D + Fx; %Friction drag ignored because CFD handles it
         %L = L + Fy; %Friction drag ignored because CFD handles it
@@ -265,7 +269,7 @@ function [t, state, usefulData] = RK4_3DoF(state0, vehicleProperties, tempOffset
 
         state(:, i+1) = state(:, i) + (dt./6).*(k1 + 2.*k2 + 2.*k3 + k4);
 
-        usefulData(:, i+1) = [alpha, alpha_fin, CL, CD, rho, Mach, Tw, T_int, T_nose];
+        usefulData(:, i+1) = [alpha, alpha_fin, CL, CD, rho, Mach, Tw, T_int, T_nose, Q_aero_heating];
 
         t(i+1) = t(i)+dt;
 

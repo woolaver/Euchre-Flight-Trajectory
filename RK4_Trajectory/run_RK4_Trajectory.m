@@ -205,6 +205,17 @@ ylabel('Nose Temperature (K)')
 title('Nose Temperature vs. Time')
 hold off
 
+figure()
+hold on
+plot(t, usefulData(10, :), 'LineWidth', 1, 'Color', 'Blue')
+plot(t(climbEndIndex), usefulData(10, climbEndIndex), 'o', 'LineWidth', 3)
+plot(t(levelEndIndex), usefulData(10, levelEndIndex), 'o', 'LineWidth', 3)
+plot(t(glideEndIndex), usefulData(10, glideEndIndex), 'o', 'LineWidth', 3)
+legend('Total Aeroheating', 'Climb End', 'Level End', 'Glide End')
+xlabel('Time (s)')
+ylabel('Total Aeroheating (W)')
+title('Total Aeroheating vs. Time')
+
 disp("Final Results: ")
 disp("Total Time: " + t(end) + " s")
 disp("Total Distance: " + state(4, end) + " m")
@@ -221,6 +232,6 @@ saveArray = [t' state' usefulData'];
 saveTable = array2table(saveArray, 'VariableNames', {'Time', ...
     'Velocity', 'FlightPathAngle', 'Height', ...
     'Distance', 'BodyAngleOfAttack', 'FinAngleOfAttack', 'CL', 'CD', ...
-    'Density', 'Mach Number', 'WallTemperature', 'InternalTemperature', 'NoseTemperature'});
+    'Density', 'Mach Number', 'WallTemperature', 'InternalTemperature', 'NoseTemperature', 'Total Aeroheating'});
 
 writetable(saveTable, Trajectory_Save_File);
